@@ -1,0 +1,24 @@
+﻿{
+  "name": "timusi-message-guard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "提姆丝Message Guard：Windows 桌面端本地消息历史归档、版本追踪与 CSV 导出工具。",
+  "author": { "name": "jidh1209", "url": "https://github.com/jidh1209" },
+  "homepage": "https://github.com/jidh1209/timusi-message-guard",
+  "repository": { "type": "git", "url": "https://github.com/jidh1209/timusi-message-guard.git" },
+  "bugs": { "url": "https://github.com/jidh1209/timusi-message-guard/issues" },
+  "keywords": ["message-guard", "message-history", "local-archive", "csv-export", "windows", "sqlite"],
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --disable-warning=ExperimentalWarning --test dist/tests/*.test.js",
+    "start": "node --disable-warning=ExperimentalWarning dist/src/main.js",
+    "probe": "node --disable-warning=ExperimentalWarning dist/src/probe.js",
+    "demo": "node --disable-warning=ExperimentalWarning dist/src/main.js --demo",
+    "package:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+  },
+  "dependencies": { "libzaungast": "0.5.0", "entities": "6.0.1" },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "5.9.3" },
+  "license": "Apache-2.0"
+}

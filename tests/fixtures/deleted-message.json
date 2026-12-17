@@ -1,0 +1,8 @@
+{
+  "id": "1789453200000", "conversationId": "19:tmg-fixture@thread.v2", "parentMessageId": "1789453200000",
+  "creator": "8:orgid:fixture-user-a", "imDisplayName": "测试用户 A", "type": "Message", "state": 1,
+  "messageType": "RichText/Html", "contentType": "Text", "version": "1789453560000",
+  "originalArrivalTime": 1789453200000, "clientArrivalTime": 1789453200000,
+  "content": "", "properties": { "deletetime": 1789453560000 },
+  "deletionInfo": { "showMessageAsDeleted": false, "canBeUndeleted": true, "deleteFailed": false }, "isSentByCurrentUser": true
+}

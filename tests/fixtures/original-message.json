@@ -1,0 +1,7 @@
+{
+  "id": "1789453200000", "conversationId": "19:tmg-fixture@thread.v2", "parentMessageId": "1789453200000",
+  "creator": "8:orgid:fixture-user-a", "imDisplayName": "测试用户 A", "type": "Message", "state": 1,
+  "messageType": "RichText/Html", "contentType": "Text", "version": "1789453200000",
+  "originalArrivalTime": 1789453200000, "clientArrivalTime": 1789453200000,
+  "content": "<p>今晚 8 点上线</p>", "properties": { "files": "[]", "cards": "[]" }, "isSentByCurrentUser": true
+}

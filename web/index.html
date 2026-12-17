@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>提姆丝Message Guard · 本地消息历史</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="提姆丝Message Guard 首页"><img src="/icon.svg" alt="" width="35" height="35"><span>提姆丝Message Guard<small>LOCAL MESSAGE ARCHIVE</small></span></a>
+    <div class="nav-caption">我的归档</div>
+    <nav aria-label="消息筛选">
+      <button class="nav-item selected" data-filter="all"><span class="nav-symbol">▤</span>全部消息<span id="nav-total" class="nav-count">—</span></button>
+      <button class="nav-item" data-filter="history"><span class="nav-symbol">◷</span>多个版本<span id="nav-history" class="nav-count">—</span></button>
+      <button class="nav-item" data-filter="deleted"><span class="nav-symbol">⊖</span>已删除 / 撤回<span id="nav-deleted" class="nav-count">—</span></button>
+      <button class="nav-item" data-filter="uncertain"><span class="nav-symbol">◇</span>状态待确认<span id="nav-uncertain" class="nav-count">—</span></button>
+    </nav>
+    <div class="sidebar-note"><span class="note-line"></span><p>消息变了，<br>保存的版本还在。</p><small>历史保存在这台电脑。</small></div>
+    <div class="sidebar-bottom"><button id="settings-open" class="nav-item"><span class="nav-symbol">⚙</span>设置</button><div class="local-badge"><span></span>本地归档 · 离线工作</div><small class="version">提姆丝Message Guard 0.1.0</small><a class="github-link" href="https://github.com/jidh1209" target="_blank" rel="noopener noreferrer">GitHub · jidh1209</a></div>
+  </aside>
+  <main>
+    <header class="page-header"><div><div class="eyebrow">YOUR LOCAL ARCHIVE</div><h1>本地消息历史</h1><p>查看已经保存的消息，以及后来的每一次变化。</p></div><div class="header-actions"><span id="mode-badge" class="mode-badge" hidden>演示数据</span><button id="pause-button" class="button quiet">暂停归档</button></div></header>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <section class="overview" aria-label="归档概览">
+      <div class="metric"><span>已保存消息</span><strong id="stat-messages">—</strong><small>本机缓存中观察到的消息</small></div>
+      <div class="metric"><span>保留多个版本</span><strong id="stat-history">—</strong><small>正文或附件出现过变化</small></div>
+      <div class="metric"><span>已删除 / 撤回</span><strong id="stat-deleted">—</strong><small>有明确删除标记</small></div>
+      <div class="guard-card"><div><span id="state-dot" class="state-dot"></span><strong id="guard-state">正在连接</strong></div><p id="guard-caption">连接本地归档服务…</p><span id="scan-time">尚未扫描</span></div>
+    </section>
+    <section class="archive-panel" aria-label="消息档案">
+      <div class="archive-toolbar"><label class="search"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="搜索正文、旧版本或发送者" maxlength="500" autocomplete="off" aria-label="搜索消息"></label><select id="account-select" aria-label="筛选账户"><option value="">全部账户</option></select><select id="conversation-select" aria-label="筛选会话"><option value="">全部会话</option></select><button id="refresh-button" class="button icon-button" title="重新扫描" aria-label="重新扫描">↻</button></div>
+      <div class="export-toolbar">
+        <span class="date-caption">发送日期</span>
+        <label>从 <input id="date-from" type="date" aria-label="发送起始日期"></label>
+        <label>至 <input id="date-to" type="date" aria-label="发送结束日期"></label>
+        <button id="clear-dates" class="text-button" type="button">清除日期</button>
+        <button id="export-open" class="button primary" type="button" disabled>导出 CSV</button>
+        <p id="date-error" class="error-text" role="status" hidden></p>
+      </div>
+      <div class="list-heading"><h2 id="list-title">全部消息</h2><span id="result-count">正在读取…</span></div>
+      <div class="archive-content"><div class="message-column"><div id="message-list" role="list" aria-label="消息列表"></div><div id="list-empty" class="empty-state" hidden><span class="empty-icon">▤</span><h3 id="empty-title">还没有归档消息</h3><p id="empty-copy">目标客户端登录并加载消息后，这里会自动出现本地记录。</p></div><div class="list-footer"><button id="load-more" class="button quiet" hidden>加载更多</button><span id="page-count"></span></div></div><aside id="detail-panel" class="detail-panel" aria-label="消息版本详情"><div class="detail-placeholder"><span>◷</span><h3>把消息的变化连起来看</h3><p>选择左侧消息，查看最早保存的版本<br>以及编辑、删除的记录。</p></div></aside></div>
+    </section>
+    <footer class="page-footer"><span>只保留成功归档过的内容；未捕获的消息无法恢复。</span><div class="footer-links"><a class="text-link" href="https://github.com/jidh1209" target="_blank" rel="noopener noreferrer">GitHub</a><button id="diagnostics-button" class="text-button">查看运行信息</button></div></footer>
+    <div id="demo-actions" class="demo-actions" hidden><span>演示会话</span><button class="button quiet" data-demo-action="restore">恢复示例消息</button><button class="button quiet" data-demo-action="edit">编辑示例消息</button><button class="button quiet" data-demo-action="delete">撤回示例消息</button></div>
+  </main>
+  <dialog id="settings-dialog"><form id="settings-form"><div class="dialog-header"><h2>归档设置</h2><button type="button" class="close-button" data-close="settings-dialog" aria-label="关闭设置">×</button></div><p class="dialog-intro">让 提姆丝Message Guard 按你的节奏工作。</p><label class="switch-row"><span>Windows 登录时启动<small>后台显示托盘图标，自动等待客户端。</small></span><input id="auto-start" type="checkbox"></label><label class="field-row"><span>扫描间隔</span><select id="scan-interval"><option value="1000">1 秒</option><option value="2000">2 秒</option><option value="5000">5 秒（推荐）</option><option value="10000">10 秒</option><option value="30000">30 秒</option><option value="60000">60 秒</option></select></label><label class="field-row"><span>缺失确认次数<small>仅标记待确认，不据此断定撤回。</small></span><input id="missing-scans" type="number" min="2" max="20" value="3" required></label><div class="storage-note"><strong>长期保留，存储在本机</strong><p>附件只保存名称和引用，不自动下载文件。</p><code id="data-path">—</code></div><p id="settings-error" class="error-text" role="alert"></p><div class="dialog-footer"><button type="button" class="button quiet" data-close="settings-dialog">取消</button><button type="submit" class="button primary">保存设置</button></div></form></dialog>
+  <dialog id="export-dialog" aria-labelledby="export-title"><form id="export-form">
+    <div class="dialog-header"><h2 id="export-title">导出 CSV</h2><button type="button" class="close-button" data-close="export-dialog" aria-label="关闭导出">×</button></div>
+    <p class="dialog-intro">导出当前筛选条件下的全部消息，按发送时间从早到晚排列。</p>
+    <p id="export-summary" class="export-summary"></p>
+    <label class="switch-row"><span>精简 CSV（适合 AI 分析）<small>仅发送人、消息、发送时间三列；关闭后导出完整信息。<br>上传到第三方 AI 服务前，请先确认符合所在组织的数据与隐私政策。</small></span><input id="export-compact" type="checkbox" checked></label>
+    <label class="switch-row"><span>包含已保存的历史版本<small>默认每条消息一行；勾选后每个已保存版本一行。</small></span><input id="export-versions" type="checkbox"></label>
+    <p class="export-note">精简版不含会话、状态和版本标记；分析修改或撤回时可关闭精简选项。日期留空即可导出全部匹配记录。</p>
+    <p id="export-time-note" class="dialog-intro export-note"></p>
+    <p id="export-search-note" class="export-note" hidden>关键词可以命中旧版本；需要这些旧正文时，请勾选历史版本。</p>
+    <p id="export-error" class="error-text" role="status"></p>
+    <div class="dialog-footer"><button type="button" class="button quiet" data-close="export-dialog">取消</button><button id="export-download" type="submit" class="button primary">下载 CSV</button></div>
+  </form></dialog>
+  <dialog id="diagnostics-dialog"><div class="dialog-header"><h2>运行信息</h2><button class="close-button" data-close="diagnostics-dialog" aria-label="关闭运行信息">×</button></div><p class="dialog-intro">以下诊断只含扫描数量和状态，不含聊天正文。</p><pre id="diagnostics-content"></pre></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body></html>
