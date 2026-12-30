@@ -1,14 +1,14 @@
-﻿{
+{
   "name": "timusi-message-guard",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "提姆丝Message Guard：Windows 桌面端本地消息历史归档、版本追踪与 CSV 导出工具。",
+  "description": "提姆丝Message Guard：Windows 桌面端本地消息历史只读归档与 CSV 导出工具（兼容新版 Microsoft Teams 本机缓存）。",
   "author": { "name": "jidh1209", "url": "https://github.com/jidh1209" },
   "homepage": "https://github.com/jidh1209/timusi-message-guard",
   "repository": { "type": "git", "url": "https://github.com/jidh1209/timusi-message-guard.git" },
   "bugs": { "url": "https://github.com/jidh1209/timusi-message-guard/issues" },
-  "keywords": ["message-guard", "message-history", "local-archive", "csv-export", "windows", "sqlite"],
+  "keywords": ["message-guard", "message-history", "local-archive", "csv-export", "chat-export", "microsoft-teams", "windows", "sqlite"],
   "engines": { "node": ">=24.0.0" },
   "scripts": {
     "build": "tsc -p tsconfig.json",

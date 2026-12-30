@@ -1,6 +1,8 @@
 # 提姆丝Message Guard
 
-**Windows 桌面端本地消息历史只读归档与导出工具。** 在消息进入本机缓存并被成功捕获后，保留后续编辑前的历史版本，以及删除 / 撤回之前已保存的正文，并支持按筛选条件导出为 CSV。
+**Windows 桌面端本地消息历史只读归档与 CSV 导出工具（兼容新版 Microsoft Teams 本机缓存）。** 在消息进入本机缓存并被成功捕获后，保留后续编辑前的历史版本，以及删除 / 撤回之前已保存的正文，并支持按筛选条件导出为 CSV。
+
+> Local, read-only message history archiver and CSV exporter compatible with the new Microsoft Teams desktop cache on Windows — preserves locally captured revisions prior to edits or deletions. *(Independent open-source project; not affiliated with or endorsed by Microsoft.)*
 
 ![提姆丝Message Guard 界面预览（合成演示数据）](./UI-preview.png)
 
@@ -13,7 +15,7 @@
 > 2. **遵守组织政策与法律法规**：本工具会留存消息编辑前及删除 / 撤回前已在本机捕获的内容。在工作环境或受管设备上使用前，请务必确认符合所在组织的信息安全、数据保留与防泄露（DLP）政策，并严格遵守适用的法律法规（包括但不限于个人信息保护法、GDPR 等关于第三方隐私与撤回意愿的规定）。**仅可将本工具用于你本人合法有权访问的数据。**
 > 3. **第三方 AI 上传风险自负**：精简 CSV 导出便于本地整理或个人分析。在将任何导出的聊天记录上传至第三方 AI 服务或外部平台之前，请自行确认脱敏要求与组织数据合规政策，切勿泄露机密或他人隐私。
 > 4. **无担保与免责**：本项目依据 Apache-2.0 许可证按“现状（AS IS）”提供，不作任何明示或暗示的保证。作者不对因使用、误用、滥用本项目或违反第三方条款与法律法规而产生的任何直接或间接后果承担责任。
-> 5. **非隶属声明**：本项目为独立开源项目，与任何商业即时通讯软件或厂商均无隶属、授权、合作或背书关系。
+> 5. **非隶属与商标声明**：本项目为独立开源项目，与 Microsoft 或任何商业即时通讯软件厂商均无隶属、授权、合作或背书关系。Microsoft 与 Teams 为其各自所有者的注册商标，本仓库中提及仅用于客观说明所兼容的本地缓存格式（Nominative Fair Use）。
 
 ---
 
