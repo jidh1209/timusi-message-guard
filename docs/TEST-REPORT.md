@@ -1,4 +1,4 @@
-# 提姆丝Message Guard 0.1.0 验证摘要
+# 提姆丝Message Guard 0.2.0 验证摘要
 
 平台：Windows x64；运行时：Node.js 24.x。
 

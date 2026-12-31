@@ -34,8 +34,8 @@ export interface ScanBatch {
   coverage: ChainCoverage[];
   metrics: { copiedBytes: number; reusedTables: number; reusedRecords: number; decodedRecords: number; droppedRecords: number; durationMs: number; accounts: number; };
 }
-export interface GuardSettings { scanIntervalMs: number; deletionConfirmationScans: number; autoStart: boolean; paused: boolean; }
-export const DEFAULT_SETTINGS: GuardSettings = { scanIntervalMs: 5000, deletionConfirmationScans: 3, autoStart: false, paused: false };
+export interface GuardSettings { scanIntervalMs: number; deletionConfirmationScans: number; autoStart: boolean; paused: boolean; keepOnline: boolean; preventSleep: boolean; }
+export const DEFAULT_SETTINGS: GuardSettings = { scanIntervalMs: 5000, deletionConfirmationScans: 3, autoStart: false, paused: false, keepOnline: false, preventSleep: false };
 export interface ChangeCounts { created: number; edited: number; deleted: number; uncertain: number; restored: number; stale: number; }
 export function messageKey(m: Pick<MessageObservation, 'accountId' | 'conversationId' | 'messageId'>): string {
   return JSON.stringify([m.accountId, m.conversationId, m.messageId]);

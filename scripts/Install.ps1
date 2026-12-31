@@ -83,7 +83,7 @@ $shortcut.Save()
 $uninstallKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\TimusiMessageGuard'
 New-Item -Path $uninstallKey -Force | Out-Null
 New-ItemProperty -Path $uninstallKey -Name DisplayName -Value '提姆丝Message Guard' -Force | Out-Null
-New-ItemProperty -Path $uninstallKey -Name DisplayVersion -Value '0.1.0' -Force | Out-Null
+New-ItemProperty -Path $uninstallKey -Name DisplayVersion -Value '0.2.0' -Force | Out-Null
 New-ItemProperty -Path $uninstallKey -Name Publisher -Value 'jidh1209 (open-source build)' -Force | Out-Null
 New-ItemProperty -Path $uninstallKey -Name InstallLocation -Value $installDir -Force | Out-Null
 $psExe = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'

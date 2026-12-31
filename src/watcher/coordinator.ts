@@ -41,6 +41,7 @@ export class Coordinator {
   private restartTimer:NodeJS.Timeout|null=null;
   private timer:NodeJS.Timeout|null=null;
   private debounce:NodeJS.Timeout|null=null;
+  private processTimer:NodeJS.Timeout|null=null;
   private watchers=new Map<string,fs.FSWatcher>();
   private pending=false;
   private closed=false;
@@ -49,7 +50,22 @@ export class Coordinator {
   readonly status:GuardState={state:'starting',scanning:false,teamsRunning:false,lastScanAt:null,lastError:null,lastDurationMs:0,sources:[],memoryMB:0};
   constructor(readonly database:string,private settings:GuardSettings,private log:(event:string,meta:Record<string,unknown>)=>void,private readonly sourcePath?:string){
     this.spawn();
+    this.startProcessMonitor();
     this.request(true);
+  }
+  private async refreshClientRunning(force=false):Promise<void>{
+    if(this.closed||process.platform!=='win32')return;
+    if(!force&&Date.now()-this.lastProcessCheck<=15000)return;
+    this.lastProcessCheck=Date.now();
+    try{const result=await run(TASKLIST_EXE,['/FI','IMAGENAME eq ms-teams.exe','/FO','CSV','/NH'],{windowsHide:true,timeout:4000});if(!this.closed)this.status.teamsRunning=/"ms-teams\.exe"/i.test(result.stdout);}
+    catch{if(!this.closed)this.status.teamsRunning=false;}
+  }
+  private startProcessMonitor():void{
+    if(process.platform!=='win32')return;
+    void this.refreshClientRunning(true);
+    // Keep client presence detection accurate even while archiving is paused.
+    this.processTimer=setInterval(()=>{void this.refreshClientRunning(false);},15000);
+    this.processTimer.unref();
   }
   private spawn():void{
     const generation=++this.generation;
@@ -126,13 +142,7 @@ export class Coordinator {
   private async scan(force:boolean):Promise<void>{
     if(this.closed||this.settings.paused||this.status.scanning)return;
     this.status.scanning=true;this.lastRequested=Date.now();
-    if(Date.now()-this.lastProcessCheck>15000){
-      this.lastProcessCheck=Date.now();
-      if(process.platform==='win32'){
-        try{const result=await run(TASKLIST_EXE,['/FI','IMAGENAME eq ms-teams.exe','/FO','CSV','/NH'],{windowsHide:true,timeout:4000});this.status.teamsRunning=/"ms-teams\.exe"/i.test(result.stdout);}
-        catch{this.status.teamsRunning=false;}
-      }
-    }
+    await this.refreshClientRunning(false);
     if(this.closed)return;
     // Posting to a terminated thread is silently dropped, which would leave scanning
     // stuck true and stop every later request. Treat a dead reader as a failure instead.
@@ -142,7 +152,7 @@ export class Coordinator {
   private schedule():void{if(this.timer)clearTimeout(this.timer);if(!this.closed&&!this.settings.paused)this.timer=setTimeout(()=>this.request(false),this.settings.scanIntervalMs);}
   async close():Promise<void>{
     this.closed=true;if(this.timer)clearTimeout(this.timer);if(this.debounce)clearTimeout(this.debounce);
-    if(this.restartTimer)clearTimeout(this.restartTimer);
+    if(this.restartTimer)clearTimeout(this.restartTimer);if(this.processTimer)clearInterval(this.processTimer);
     for(const w of this.watchers.values())w.close();this.watchers.clear();
     if(!this.workerAlive)return; // already gone: nothing to flush, and 'exit' will never fire
     // Wait for the worker's current transaction, then close its SQLite connection.

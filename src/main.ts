@@ -13,6 +13,7 @@ async function main():Promise<void>{
   const port=Number(option('--port')??0);if(!Number.isInteger(port)||port<0||port>65535)throw new Error('invalid_port');
   const archive=new Archive(path.join(dataDir,'message_history.db'));
   let settings=readSettings(dataDir);settings.autoStart=demo?false:await isAutoStartEnabled();
+  if(demo){settings.keepOnline=false;settings.preventSleep=false;}
   const log=createLogger(dataDir),trayPath=option('--tray-path');
   const webDir=option('--web-dir')||fileURLToPath(new URL('../../web/',import.meta.url));
   if(!fs.existsSync(path.join(webDir,'index.html')))throw new Error('web_assets_missing');
@@ -23,6 +24,7 @@ async function main():Promise<void>{
     getStatus:()=>demo?{state:'demo',scanning:false,teamsRunning:false,lastScanAt:null,lastError:null,lastDurationMs:0,sources:[]}:{...coordinator?.status},
     getSettings:()=>settings,
     updateSettings:async next=>{
+      if(demo&&(next.keepOnline||next.preventSleep))throw new Error('demo_cannot_enable_keep_alive');
       if(next.autoStart!==settings.autoStart){if(demo)throw new Error('demo_cannot_enable_startup');await setAutoStart(next.autoStart,trayPath);}
       writeSettings(dataDir,next);settings=next;coordinator?.update(settings);
     },refresh:()=>coordinator?.request(true),shutdown:()=>{void shutdown();},demoAction:action=>applyDemoAction(archive,action)

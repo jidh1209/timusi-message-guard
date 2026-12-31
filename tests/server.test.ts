@@ -60,17 +60,24 @@ test('real HTTP API returns archived business content and rejects unauthenticate
   assert.equal((await fetch(`${base}/api/messages/999999`,{headers:auth})).status,404);
   const invalid=await fetch(`${base}/api/settings`,{method:'PATCH',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({scanIntervalMs:1})});
   assert.equal(invalid.status,400);assert.equal(settings.scanIntervalMs,5000);
-  const valid=await fetch(`${base}/api/settings`,{method:'PATCH',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({scanIntervalMs:10000,paused:true})});
-  assert.equal(valid.status,200);assert.equal(settings.scanIntervalMs,10000);assert.equal(settings.paused,true);
+  const valid=await fetch(`${base}/api/settings`,{method:'PATCH',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({scanIntervalMs:10000,paused:true,keepOnline:true,preventSleep:false})});
+  assert.equal(valid.status,200);assert.equal(settings.scanIntervalMs,10000);assert.equal(settings.paused,true);assert.equal(settings.keepOnline,true);assert.equal(settings.preventSleep,false);
+  const sleepOnly=await fetch(`${base}/api/settings`,{method:'PATCH',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({keepOnline:false,preventSleep:true})});
+  assert.equal(sleepOnly.status,200);assert.equal(settings.keepOnline,false);assert.equal(settings.preventSleep,true);
   const diagnostics=await(await fetch(`${base}/api/diagnostics`,{headers:auth})).text();
   assert.equal(diagnostics.includes('今晚'),false);assert.equal(diagnostics.includes('测试用户'),false);assert.equal(diagnostics.includes('tenant-a:user-a'),false);
   const homepage=await fetch(base);assert.equal(homepage.status,200);assert.match(homepage.headers.get('content-security-policy')??'',/connect-src 'self'/);
   assert.equal((homepage.headers.get('content-security-policy')??'').includes('data:'),false);
   const body=await homepage.text();assert.equal(body.includes('今晚 9 点上线'),false);assert.equal(body.includes('https://github.com/jidh1209'),true);
+  assert.equal(body.includes('id="keep-online"'),true);assert.equal(body.includes('id="prevent-sleep"'),true);
 });
-test('settings reject unknown keys and attempts to write inside Teams data',()=>{
+test('settings reject unknown keys and attempts to write inside cache data',()=>{
   assert.throws(()=>validateSettings({sourcePath:'C:\\Teams'}),/unknown_setting/);
   assert.throws(()=>validateSettings({autoStart:'yes'}),/boolean/);
+  assert.throws(()=>validateSettings({keepOnline:1}),/boolean/);
+  assert.throws(()=>validateSettings({preventSleep:'true'}),/boolean/);
   assert.throws(()=>validateSettings({deletionConfirmationScans:1}),/threshold/);
+  const legacy=validateSettings({scanIntervalMs:5000,deletionConfirmationScans:3,autoStart:false,paused:false});
+  assert.equal(legacy.keepOnline,false);assert.equal(legacy.preventSleep,false);
   assert.throws(()=>dataDirectory(false,'C:\\Users\\test\\MSTeams_123\\IndexedDB'),/inside_cache/);
 });

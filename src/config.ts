@@ -14,10 +14,10 @@ export function dataDirectory(demo: boolean,override?: string): string {
 export function validateSettings(value: unknown,base: GuardSettings = DEFAULT_SETTINGS): GuardSettings {
   if (!value || typeof value!=='object' || Array.isArray(value)) throw new Error('invalid_settings');
   const patch=value as Record<string,unknown>;
-  if(Object.keys(patch).some(k=>!['scanIntervalMs','deletionConfirmationScans','autoStart','paused'].includes(k))) throw new Error('unknown_setting');
+  if(Object.keys(patch).some(k=>!['scanIntervalMs','deletionConfirmationScans','autoStart','paused','keepOnline','preventSleep'].includes(k))) throw new Error('unknown_setting');
   if(patch.scanIntervalMs!==undefined && (!Number.isInteger(patch.scanIntervalMs)||Number(patch.scanIntervalMs)<1000||Number(patch.scanIntervalMs)>60000))throw new Error('invalid_scan_interval');
   if(patch.deletionConfirmationScans!==undefined && (!Number.isInteger(patch.deletionConfirmationScans)||Number(patch.deletionConfirmationScans)<2||Number(patch.deletionConfirmationScans)>20))throw new Error('invalid_missing_threshold');
-  for(const k of ['autoStart','paused'])if(patch[k]!==undefined&&typeof patch[k]!=='boolean')throw new Error('invalid_boolean_setting');
+  for(const k of ['autoStart','paused','keepOnline','preventSleep'])if(patch[k]!==undefined&&typeof patch[k]!=='boolean')throw new Error('invalid_boolean_setting');
   return {...base,...patch} as GuardSettings;
 }
 export function readSettings(dataDir:string):GuardSettings {
